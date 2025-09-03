@@ -1,0 +1,136 @@
+﻿@using AdminDashboard.ViewModels
+@model ProfileViewModel
+<div class="container-fluid">
+
+    <!-- start page title -->
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box d-sm-flex align-items-center justify-content-between bg-transparent">
+                <h4 class="mb-sm-0">تنظیمات پروفایل</h4>
+
+                <div class="page-title-right">
+                    <ol class="breadcrumb m-0">
+                        <li class="breadcrumb-item"><a href="javascript:%20void(0);">ویرایش </a></li>
+                        <li class="breadcrumb-item active"> پروفایل</li>
+                    </ol>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!-- end page title -->
+
+    <div class="row">
+        <div class="col-xxl-3">
+            <div class="card card-bg-fill">
+                <div class="card-body p-4">
+                    <div class="text-center">
+                        <div class="profile-user position-relative d-inline-block mx-auto  mb-4">
+                            <img src="@Model.Photo()" class="rounded-circle avatar-xl img-thumbnail user-profile-image" alt="کاربر-نمایه-تصویر">
+                            <div class="avatar-xs p-0 rounded-circle profile-photo-edit">
+                                <input id="profile-img-file-input" type="file" class="profile-img-file-input">
+                                <label for="profile-img-file-input" class="profile-photo-edit avatar-xs">
+                                    <span class="avatar-title rounded-circle bg-light text-body">
+                                        <i class="ri-camera-fill"></i>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+                        <h5 class="fs-16 mb-1">@Model.FullName()</h5>
+                        <p class="text-muted mb-0">@((!string.IsNullOrEmpty(Model.Pronouns)) ? Model.Pronouns : "بدون نقش")</p>
+                    </div>
+                </div>
+            </div>
+
+            <!--end card-->
+        </div>
+        <!--end col-->
+        <div class="col-xxl-9">
+            <div class="card">
+                <div class="card-header">
+                    <ul class="nav nav-tabs-custom rounded card-header-tabs border-bottom-0" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link active" data-bs-toggle="tab" href="#personalDetails" role="tab">
+                                <i class="fas fa-home"></i>جزئیات شخصی
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="card-body p-4">
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="personalDetails" role="tabpanel">
+                            <form asp-action="EditProfile" method="post">
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="mb-3">
+                                            <label asp-for="FirstName" class="form-label">نام</label>
+                                            <input type="text" class="form-control" name="FirstName" placeholder="نام کوچک خود را وارد کنید" value="@Model.FirstName">
+                                        </div>
+                                    </div>
+                                    <!--end col-->
+                                    <div class="col-lg-6">
+                                        <div class="mb-3">
+                                            <label asp-for="LastName" class="form-label">نام خانوادگی</label>
+                                            <input type="text" class="form-control" name="LastName" placeholder="نام خانوادگی خود را وارد کنید" value="@Model.LastName">
+                                        </div>
+                                    </div>
+                                    <!--end col-->
+                                    <div class="col-lg-6">
+                                        <div class="mb-3">
+                                            <label asp-for="PhoneNumber" class="form-label">شماره تلفن</label>
+                                            <input type="text" class="form-control" name="PhoneNumber" placeholder="شماره تلفن خود را وارد کنید" value="@Model.PhoneNumber">
+                                        </div>
+                                    </div>
+                                    <!--end col-->
+                                    <div class="col-lg-6">
+                                        <div class="mb-3">
+                                            <label asp-for="Email" class="form-label">آدرس ایمیل</label>
+                                            <input type="email" class="form-control" name="Email" placeholder="ایمیل خود را وارد کنید" value="@Model.Email">
+                                        </div>
+                                    </div>
+                                  
+@*                                     <div class="col-lg-12">
+                                        <div class="mb-3">
+                                            <label asp-for="Skills" class="form-label">مهارت ها</label>
+                                            <select class="form-control" name="Skills" data-choices data-choices-text-unique-true multiple id="skillsInput">
+
+                                                <option value="illustrator">@Model.Skills</option>
+
+                                            </select>
+                                        </div>
+                                    </div> *@
+                                    <!--end col-->
+                                    <div class="col-lg-6">
+                                        <div class="mb-3">
+                                            <label asp-for="Pronouns" class="form-label">تعیین</label>
+                                            <input type="text" class="form-control" name="Pronouns" placeholder="تعیین" value="@Model.Pronouns">
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-12">
+                                        <div class="mb-3 pb-2">
+                                            <label asp-for="Description" class="form-label">توضیحات</label>
+                                            <textarea class="form-control" name="Description" placeholder="لطفا توضیحات را وارد کنید" rows="3">@Model.Description</textarea>
+                                        </div>
+                                    </div>
+                                    <!--end col-->
+                                    <div class="col-lg-12">
+                                        <div class="hstack gap-2 justify-content-end">
+                                            <button type="submit" class="btn btn-primary">به روز رسانی ها</button>
+                                            <a type="button" class="btn btn-soft-danger" asp-action="Index">لغو کنید</a>
+                                        </div>
+                                    </div>
+                                    <!--end col-->
+                                </div>
+                                <!--end row-->
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--end col-->
+    </div>
+    <!--end row-->
+
+</div>
